@@ -17,6 +17,8 @@ For that, we first need to determine the highest physical address.
 In the given code, the `PfListAllocator` struct in [frames.rs](https://github.com/hhu-bsinfo/HeineOS/blob/lesson-11/kernel/src/paging/frames.rs) is extended with a new variable `max_addr`.
 Modify your `free_block()` function to check if the end address of each inserted block is larger than `max_addr` and if so, update `max_addr` accordingly.
 
+For the later kernel identity mapping we need to map everything in the physical address space. `LOAD_DATA` (multiboot info and initrd) are beyond the last physical address of free memory. We include this physical memory by calling `adjust_max_physical_address` in `boot.rs` immediately after `init_physical_memory_allocator`. 
+
 Afterward, you can implement the function `PageTable::map(&mut self, virt_addr: u64, num_pages: usize, kernel: bool, device: bool)` [pages.rs](https://github.com/hhu-bsinfo/HeineOS/blob/lesson-11/kernel/src/paging/pages.rs).
 Start by replacing your `pages.rs` with the given one.
 The function `pages::setup_initial_paging()` is not needed anymore after this assignment, and thus is missing the new `pages.rs`.
