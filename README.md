@@ -102,6 +102,8 @@ Use the debugger to verify, that the threads actually run in different address s
 
 ![Virtual Address Space Mapping](https://raw.githubusercontent.com/hhu-bsinfo/HeineOS/refs/heads/main/media/lesson-11/mapping.png)
 
+![Example Application for this lesson](https://raw.githubusercontent.com/hhu-bsinfo/HeineOS/refs/heads/main/media/lesson-11/user-threads.png)
+
 *Final Notes:*
 - *Code isolation follows in the next lesson. We already have system calls, but for now, we can still call kernel function from user mode threads*
 - *Heap isolation also follows in a later assignment. For now, allocations done by user mode threads still us the kernel heap.*
