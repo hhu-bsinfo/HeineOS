@@ -130,12 +130,12 @@ impl PageTable {
     }
 
     /// Recursive function to map memory inside a virtual address space.
-    /// If kernel is `true`, an identity mapping of `virt_addr` is created (virtual address = physical address).
+    /// If kernel is `true`, an identity mapping of `virt_addr` is created.
     /// This is used to map the kernel (and physical memory) into an address space.
     /// If kernel is `false`, new page frames are allocated and mapped to `virt_addr`.
     /// The `level` should start at 4 and is decreased with each recursion until the last page table level is reached.
     /// Missing page tables are allocated as needed.
-    fn map(&mut self, virt_addr: u64, num_pages: usize, level: usize, kernel: bool) -> usize {
+    fn map(&mut self, virt_addr: u64, num_pages: usize, level: usize, kernel: bool, device: bool) -> usize {
         todo!("PageTable::map() is not implemented yet!")
     }
 }
