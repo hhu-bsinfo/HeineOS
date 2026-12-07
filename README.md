@@ -86,6 +86,9 @@ When an application terminates (i.e., the scheduler cleans up the corresponding 
 Finally, a new system call `usr_process_get_id()` should be introduced that returns the PID of the currently running process.
 Test your operating system by calling different system calls from a user space application.
 
+![Virtual Address Space Mapping](https://raw.githubusercontent.com/hhu-bsinfo/HeineOS/refs/heads/main/media/lesson-12/mapping.png)
+
+
 ## Optional Assignment: Isolated File Handles
 In its current state, the filesystem uses a global map to store open file handles.
 This is bad because one process can access file handles of another process by simply trying out different values as file handles.
@@ -140,3 +143,5 @@ Call this function whenever a process terminates.
 
 Modify the remaining filesystem functions on your own, so that they work with the new `TarFs` structure.
 When a process has no entry in `open_handles` yet, create a new empty map for it.
+
+
