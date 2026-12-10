@@ -29,7 +29,7 @@ A recursive implementation is recommended, but an iterative solution is also pos
 If the parameter `kernel` is set to `true`, an identity mapping (1:1) should be created.
 In this case, the given virtual address `virt_addr` is the same as the physical address that is entered into the page tables on the lowest level.
 If page tables on the higher levels do not exist yet, they should be created by allocating a new page frame (or using `PageTable::new()` which also allocates a page frame).
-On the lowest level, no page frames need to be allocated, as the physical address is the same as `virt_addr`.
+On the lowest level, no page frames need to be allocated, as the physical address is the same as `virt_addr`. Ensure that the first page (starting at address 0) is always set to not present. 
 The case that `kernel` is set to `false` is handled in assignment 11.2.
 
 For now, we leave page table entries accessible from ring 3.
