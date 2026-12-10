@@ -5,7 +5,7 @@
 2. Protect the kernel against user space accesses
 3. Implement a process management structure
 
-## Assignment 12.1: Compiling Applications
+## Assignment 12.1: Separatey Compiling Applications
 The given code adds two new folders to your project's root folder.
 This separates the operating system into three parts:
 
@@ -13,11 +13,20 @@ This separates the operating system into three parts:
 - `apps`: Contains all user space applications
 - `usrlib`: Contains library functions that can be used by user space applications (and also the kernel)
 
-Integrate the new structure into your project.
+Integrate the new structure into your project. 
+
+You have to move following files and afterwards adapt all imports in the kernel (`use` statements) for these files:   
+
+- `kernel/src/library/spinlock.rs` -> `usrlib/src`
+- `kernel/src/library/once.rs` -> `usrlib/src`
+- `kernel/src/syscall/user_api.rs` -> `usrlib/src`
+
 Note, that the file `kernel/src/device/key.rs` has been split into two parts.
 One that remains inside the kernel and contains the keyboard buffer and one that only contains the `KeyEvent` struct in [usrlib/src/key.rs](https://github.com/hhu-bsinfo/HeineOS/blob/lesson-12/usrlib/src/key.rs).
 This is necessary because we want to pass key events from the kernel to the user space via system calls.
 However, the keyboard buffer should still be managed by the kernel and not be directly accessible from user space.
+
+After these steps you should be able to compile, link, and start you OS again.
 
 Now, get familiar with the example application in [apps/hello](https://github.com/hhu-bsinfo/HeineOS/blob/lesson-12/apps/hello).
 Our operating system should load this application into its own address space and execute it at runtime.
@@ -36,9 +45,6 @@ This poses multiple questions:
    Each application has a dependency to this folder in its own `Makefile.toml`.
    This way, the `usrlib` code compiled and linked into each application (and the kernel).
 
-After you have integrated the new structure, copy `once.rs`, `spinlock.rs` and `user_api.rs` from your kernel to `usrlib`.
-This will require you to update multiple `use` statements in the kernel code.
-Afterward, everything should compile and work as before.
 
 ## Assignment 12.2: Mapping the Application Image
 Application binaries are included in the TAR archive (and thus in our filesystem) in the `apps` folder.
