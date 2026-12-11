@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "kernel",
+    "apps/hello"
+]
+
+# [profile.release]
+# debug = true

@@ -26,7 +26,7 @@ One that remains inside the kernel and contains the keyboard buffer and one that
 This is necessary because we want to pass key events from the kernel to the user space via system calls.
 However, the keyboard buffer should still be managed by the kernel and not be directly accessible from user space.
 
-After these steps you should be able to compile, link, and start you OS again.
+After these steps you should be able to compile, link, and start you OS again but so far the included `hello` app is not executed. 
 
 Now, get familiar with the example application in [apps/hello](https://github.com/hhu-bsinfo/HeineOS/blob/lesson-12/apps/hello).
 Our operating system should load this application into its own address space and execute it at runtime.
@@ -47,19 +47,24 @@ This poses multiple questions:
 
 
 ## Assignment 12.2: Mapping the Application Image
-Application binaries are included in the TAR archive (and thus in our filesystem) in the `apps` folder.
+
+Next we want to map and test the `hello` application image linked at address 1 TiB 
+(see [consts.rs](https://github.com/hhu-bsinfo/HeineOS/blob/lesson-12/kernel/src/consts.rs)). The application binary is included in the TAR archive (and thus in our filesystem) in the `apps` folder.
+
 New user threads should now always execute an application instead of a function.
-For that, physical memory must be allocated and the application code copied into it.
-Afterward, this physical memory must be mapped into the thread's address space.
-We always map code at address `0x100_0000_0000` (1 TiB) (see [consts.rs](https://github.com/hhu-bsinfo/HeineOS/blob/lesson-12/kernel/src/consts.rs)).
-The `entry` function of a user thread should now always point to this fixed virtual address.
-You can use `core::mem::transmute()` to cast this constant value to a `fn()` type variable (*CAUTION: This is unsafe and should only be used in exceptional cases*).
+For that, physical memory must be allocated and the application code copied into it. Afterward, this physical memory must be mapped into the thread's address space.
+The `entry` function of a user thread should now always point to the fixed virtual address 1 TiB. You can use `core::mem::transmute()` to cast this constant value to a `fn()` type variable (*CAUTION: This is unsafe and should only be used in exceptional cases*).
 
-Because applications are now no part of the kernel anymore, they cannot be debugged directly.
-The debugger cannot find the appropriate symbols in the kernel file.
-To solve this, we can execute the GDB command `add-symbol-file target/heineos_app/debug/hello.elf` in the debug console.
-*CAUTION: You should only load one application at a time, as the virtual addresses of different applications overlap, causing confusion in the debugger.*
+Suggested steps:
+Implement `scheduler.spawn_process("/apps/hello")` used to start the separately compiled app `hello`. This function requires `scheduler::read_app_image` to be implemented by you as well as the function `thread::new_app_thread` (copy `new_user_thread` and extended it by calling `pages::map_user_app` to map the app image). The latter function needs to be implemented as well.
 
+Test everyhing by placing these lines at the end of `main` in `boot.rs` 
+
+```rust
+let scheduler = scheduler();
+scheduler.spawn_process("/apps/hello");
+scheduler.schedule();
+```
 *Note: It is not possible to return from an application's `main()` function. All applications must terminate themselvses via the system call `usr_thread_exit()`*
 
 ## Assignment 12.3: Protecting Kernel Space
@@ -93,6 +98,12 @@ Finally, a new system call `usr_process_get_id()` should be introduced that retu
 Test your operating system by calling different system calls from a user space application.
 
 ![Virtual Address Space Mapping](https://raw.githubusercontent.com/hhu-bsinfo/HeineOS/refs/heads/main/media/lesson-12/mapping.png)
+
+## Remarks
+Because applications are now no part of the kernel anymore, they cannot be debugged directly.
+The debugger cannot find the appropriate symbols in the kernel file.
+To solve this, we can execute the GDB command `add-symbol-file target/heineos_app/debug/hello.elf` in the debug console.
+*CAUTION: You should only load one application at a time, as the virtual addresses of different applications overlap, causing confusion in the debugger.*
 
 
 ## Optional Assignment: Isolated File Handles
