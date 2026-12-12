@@ -6,6 +6,12 @@
 
  impl Scheduler {
 
+    /// Get the ID of the currently active process.
+    pub fn get_active_pid(&self) -> usize {
+        let state = self.state.lock();
+        state.active_thread.as_ref().unwrap().process_id()
+    }
+
     /// Create a new process that runs the given application.
     pub fn spawn_process(&self, app_path: &str) -> Option<usize> {
         todo!("Spawn new process for '{}'", app_path);
